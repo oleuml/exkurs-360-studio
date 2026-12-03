@@ -24,8 +24,8 @@ Schritt. Am Ende steht **eine** Datei wie `Sicher-in-den-Bergen.exkurs` mit alle
   In Claude Code bittest du um den Dateipfad, weil eingefügte Bilder dort nicht sicher als Datei vorliegen.
 - **Nichts doppelt fragen.** Was schon gesagt oder hochgeladen wurde, übernimmst du und überspringst den Schritt.
   Bei „Mach du“ nimmst du die empfohlenen Antworten und fragst nur noch nach Dateien.
-- **Stand sichern:** Lege nach Schritt 2 einen Arbeitsordner mit `plan.json` an (Schema unten) und ergänze sie
-  nach jedem Schritt. So geht nichts verloren, und ihr könnt später weitermachen.
+- **Stand sichern:** Lege nach Schritt 2 am gewählten Speicherort einen Arbeitsordner mit `plan.json` an (Schema
+  unten) und ergänze sie nach jedem Schritt. So geht nichts verloren, und ihr könnt später weitermachen.
 - Sprich in kurzen, einfachen Sätzen. Dateiformate, Grad und JSON erwähnst du nicht.
 
 ## Ablauf
@@ -34,13 +34,29 @@ Schritt. Am Ende steht **eine** Datei wie `Sicher-in-den-Bergen.exkurs` mit alle
 Frage offen im Chat, ohne Kasten: „Worum geht es in deiner Exkursion? Erzähl kurz, was die Kinder sehen und
 lernen sollen.“ Steht das Thema schon in der ersten Nachricht, geht es direkt weiter.
 
-### 2. Titel und Zielgruppe
+### 2. Titel, Zielgruppe und Speicherort
 Formuliere aus der Antwort eine Beschreibung in 1–2 Sätzen und frage in einem Kasten:
 - **Titel:** 3 Vorschläge
 - **Für wen?** Klasse 1–2 · Klasse 3–4 · Klasse 5–6 · Ältere
+- **Wo soll die Exkursion liegen?** Lokal auf dem PC · In der Cloud · GitHub-Repository · Erstmal nur im Chat
 
 Die Beschreibung kommt in den Plan. Sie erscheint nicht im Studio, sondern ist zusammen mit der Zielgruppe dein
 Maßstab für alle Texte.
+
+Die Frage nach dem Speicherort stellst du immer, auch bei „Mach du“, außer er wurde schon genannt. Die Antwort kommt
+als `storage` in den Plan:
+- **Lokal** (`"local"`): Schlage einen Ordner vor, z. B. `Dokumente/Exkursionen/Sicher-in-den-Bergen`, und lass ihn per
+  Kasten bestätigen. Hast du keinen Zugriff auf den PC, übergibst du die Datei am Ende im Chat zum Herunterladen und
+  nennst diesen Ordner als Ablageort.
+- **Cloud** (`"cloud"`): Frage, welche Cloud. Ist sie verbunden, lade die fertige Datei dort hoch. Sonst nutze den
+  Ordner auf dem PC, den die Cloud abgleicht. Geht beides nicht, sag das und übergib die Datei im Chat. Gib nichts
+  öffentlich frei.
+- **GitHub** (`"github"`): Frage nach dem Repository (`konto/name`). Arbeite lokal und lege am Ende nur die fertige Datei
+  unter `exkursionen/` ab, nicht unter `exkurs-projekte/`: Diesen Ordner verwaltet das Studio selbst. Nutze die
+  vorhandene Anmeldung (git, `gh` oder Connector) und frage nie nach einem Zugriffstoken. Neue Repositorys sind privat.
+  Ist das Repository öffentlich, weise vor dem Hochladen darauf hin, dass alle die Bilder und Aufnahmen sehen können.
+  Bestätige Repository und Datei vor dem Hochladen per Kasten. Dateien über 100 MB nimmt GitHub nicht an.
+- **Nur im Chat** (`"chat"`): Arbeite in einem temporären Ordner und übergib die fertige Datei im Chat.
 
 ### 3. Szenen
 Leite aus dem Thema 2–5 Orte in sinnvoller Reihenfolge ab. Kasten: „Vorschlag: 1. Kakaoplantage, 2. Dorfbrunnen,
@@ -88,8 +104,13 @@ bestätigen. Auch die Zielszene braucht dann einen Pfeil zurück.
    Das Skript bettet die Medien ein und prüft die Datei mit dem Lesecode des Studios. Schreibe die Datei nie von Hand.
 4. Datei übergeben und erklären: im [Exkurs Studio](https://oleuml.github.io/exkurs-360-studio/) unter
    „Exkursionen → Projektdatei öffnen“ laden. Dort lassen sich alle Positionen per Ziehen korrigieren.
+   Nenne immer, wo die Datei jetzt liegt.
 5. Kasten: „Ist alles so, wie du es wolltest?“ → Fertig · Station ändern · Szene ergänzen. Bei einer Änderung nur den
    betroffenen Schritt wiederholen und neu bauen.
+6. Liegt die Exkursion **nur im Chat**, erinnere nach jeder Übergabe daran, sie auch auf dem PC zu speichern: „💾 Deine
+   Exkursion liegt bisher nur hier im Chat. Speichere sie auch auf deinem PC, damit sie nicht verloren geht.“ Kannst
+   du auf den PC zugreifen, frage nach „Fertig“ per Kasten: Jetzt auf dem PC speichern · Später. Erinnere auch, wenn
+   die Lehrkraft vorher aufhört. Ist die Datei auf dem PC gespeichert, entfällt die Erinnerung.
 
 Ist eine Datei zu groß zum Hochladen, hilf beim Verkleinern: Panoramen auf 8192 px Breite, Videos kürzen. Medien
 einer Station lassen sich auch später im Studio ergänzen. Ab etwa 50 MB wird die fertige Datei unhandlich.
@@ -131,6 +152,7 @@ Dateipfade sind relativ zur plan.json oder absolut. Szenen-Verweise (`to`) dürf
   "title": "Vom Kakaobaum zum Dorf",
   "description": "Die Kinder entdecken, wo Kakao wächst und wie die Menschen dort leben.",
   "audience": "Klasse 3–4",
+  "storage": "local",
   "map": "karte.png",
   "scenes": [
     {
@@ -160,7 +182,7 @@ Dateipfade sind relativ zur plan.json oder absolut. Szenen-Verweise (`to`) dürf
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `title` | ja | Titel der Exkursion |
-| `description`, `audience` | nein | nur für die Planung, landen nicht in der fertigen Datei |
+| `description`, `audience`, `storage` | nein | nur für die Planung, landen nicht in der fertigen Datei |
 | `map` | nein | eigenes Kartenbild |
 | `scenes[].media` | ja | Panorama (Bild oder Video) |
 | `scenes[].ambient` | nein | Umgebungston |
