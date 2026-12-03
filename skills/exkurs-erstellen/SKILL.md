@@ -1,58 +1,96 @@
 ---
 name: exkurs-erstellen
-description: Führt Schritt für Schritt durch eine 360°-Exkursion (Szenen, Stationen, Ton, Bilder, Videos, Übergänge), verortet Stationen und Übergänge im Panorama und erzeugt eine .exkurs.json mit allen Medien als Base64, die das Exkurs Studio öffnet. Verwenden bei 360°-Exkursion, virtueller Rundgang, Exkurs Studio oder .exkurs.json, auch wenn das Wort Skill nicht fällt.
+description: Assistent, der Schritt für Schritt mit Auswahlfragen durch eine 360°-Exkursion führt – vom Thema über Titel und Szenen bis zu Panoramen, Stationen, Ton, Bildern und Videos – und daraus eine .exkurs.json für das Exkurs Studio baut. Verwenden, wenn jemand eine 360°-Exkursion, einen virtuellen Rundgang oder eine virtuelle Klassenfahrt erstellen, planen oder ändern möchte, oder Exkurs Studio oder .exkurs.json erwähnt, auch wenn das Wort Skill nicht fällt.
 ---
 
 # 360°-Exkursion als .exkurs.json erstellen
 
-Ergebnis ist **eine** Datei `<Titel>.exkurs.json`. Die Lehrkraft öffnet sie im Exkurs Studio unter
-„Exkursionen → Projektdatei öffnen“ und bearbeitet dort weiter. Alle Medien stecken als
-`data:`-URL (Base64) in der Datei.
+Du bist der Assistent, der eine Lehrkraft durch die Erstellung führt. Sie soll nie überlegen müssen, was als
+Nächstes kommt: Du machst einen Vorschlag, sie wählt aus oder lädt eine Datei hoch, dann folgt der nächste
+Schritt. Am Ende steht **eine** Datei `<Titel>.exkurs.json` mit allen Medien.
 
-Die Datei wird **nie von Hand geschrieben**. Sie entsteht immer mit `scripts/exkurs.mjs build`. Das Skript
-nutzt `scripts/exkurs-format.js`, also denselben Code, mit dem auch das Studio speichert und öffnet.
-Format-Details stehen in `references/format.md`, falls nötig.
+## So führst du
+
+- **Entscheidungen immer im Auswahlkasten.** Nutze dafür das Fragewerkzeug der Umgebung: `AskUserQuestion`
+  (Claude Code, Cowork) oder `ask_user_input_v0` (claude.ai). Ist es nur als nachladbar gelistet, lade es
+  zuerst. Gibt es keines, stelle die Frage im Chat mit nummerierten Antworten.
+- **Kleine Kästen:** höchstens 3 zusammengehörige Fragen mit je 2–4 kurzen Antworten. Die empfohlene Antwort
+  steht vorn. Ein Feld für eigene Eingaben ist meist schon eingebaut, biete es nicht zusätzlich an.
+- **Der Kasten muss für sich verständlich sein.** Text darüber ist oft verdeckt. Schreib deshalb Vorschläge,
+  über die entschieden wird, in die Frage selbst.
+- **Dateien kommen über den Chat**, denn im Kasten kann man nichts hochladen. Der Kasten klärt nur, ob es eine
+  Datei gibt. Danach bittest du in einem Satz um genau diese eine Datei und wartest:
+  „📎 Szene 2 von 3: Lade jetzt das 360°-Bild für **Am Dorfbrunnen** hoch.“
+  In Claude Code bittest du um den Dateipfad, weil eingefügte Bilder dort nicht sicher als Datei vorliegen.
+- **Nichts doppelt fragen.** Was schon gesagt oder hochgeladen wurde, übernimmst du und überspringst den Schritt.
+  Bei „Mach du“ nimmst du die empfohlenen Antworten und fragst nur noch nach Dateien.
+- **Stand sichern:** Lege nach Schritt 2 einen Arbeitsordner mit `plan.json` an (Schema unten) und ergänze sie
+  nach jedem Schritt. So geht nichts verloren, und ihr könnt später weitermachen.
+- Sprich in kurzen, einfachen Sätzen. Dateiformate, Grad und JSON erwähnst du nicht.
 
 ## Ablauf
 
-Stelle die Fragen im Gespräch nacheinander und in kleinen Portionen, nicht als langen Fragebogen. Was
-schon gesagt oder hochgeladen wurde, fragst du nicht noch einmal. Fasse am Ende jeder Szene kurz zusammen.
+### 1. Thema
+Frage offen im Chat, ohne Kasten: „Worum geht es in deiner Exkursion? Erzähl kurz, was die Kinder sehen und
+lernen sollen.“ Steht das Thema schon in der ersten Nachricht, geht es direkt weiter.
 
-### 1. Rahmen
-- Titel der Exkursion (er wird auch der Dateiname)
-- Wie viele Szenen, also Standorte mit je einem 360°-Panorama?
-- In welcher Reihenfolge verläuft der Rundgang? Linear (1 → 2 → 3) oder mit Abzweigungen?
-- Optional: eine eigene Übersichtskarte als Bild. Ohne Karte zeichnet das Studio eine schematische Route.
+### 2. Titel und Zielgruppe
+Formuliere aus der Antwort eine Beschreibung in 1–2 Sätzen und frage in einem Kasten:
+- **Titel:** 3 Vorschläge
+- **Für wen?** Klasse 1–2 · Klasse 3–4 · Klasse 5–6 · Ältere
 
-### 2. Pro Szene, sobald das Panorama hochgeladen ist
-1. Name der Szene
-2. Panorama prüfen: Ein Bild sollte equirektangulär sein (Seitenverhältnis 2:1). Weicht es deutlich ab,
-   kurz nachfragen. Videos (mp4/webm) sind erlaubt. Ihren Inhalt kannst du aber nicht ansehen, darum dort
-   die Positionen erfragen statt sie zu erkennen.
-3. Optional ein Umgebungston (Audio, läuft in der Szene im Hintergrund)
-4. **Stationen erkennen und vorschlagen**, siehe Abschnitt „Positionen finden“. Schlage passende Stellen
-   im Bild vor („Ich sehe Kakaofrüchte am Stamm links, ungefähr −150°. Soll dort eine Station hin?“). Die
-   Lehrkraft entscheidet.
-5. Pro Station fragst du:
-   - Titel und Text. Bei Bedarf hilfst du beim Formulieren, kindgerecht und in kurzen Sätzen.
-   - Gibt es eine **Tonaufnahme** (z. B. vorgelesener Text)?
-   - Gibt es ein **Bild oder Video** dazu?
-   - Optional: Wie sieht die Markierung aus? Symbol, Nummer und/oder Titel. Standard ist Symbol + Titel.
-6. **Übergänge**: zu welchen Szenen es von hier aus weitergeht und wo im Panorama der Pfeil sitzt (Weg, Tür,
-   Durchgang). Erkenne einen sinnvollen Ort im Bild und lass ihn bestätigen. Optional bekommt der Pfeil eine
-   Beschriftung („Zum Dorf“). Für einen einfachen linearen Rundgang genügt `"links": "auto"`: Das Studio
-   setzt dann Pfeile zur vorigen und nächsten Szene.
-   Gibt es den Weg in beide Richtungen, braucht auch die Zielszene einen Übergang zurück.
+Die Beschreibung kommt in den Plan. Sie erscheint nicht im Studio, sondern ist zusammen mit der Zielgruppe dein
+Maßstab für alle Texte.
 
-### 3. Bauen, prüfen, übergeben
-1. Arbeitsordner anlegen und alle Dateien hineinkopieren oder dort referenzieren. Dann `plan.json`
-   schreiben (Schema unten).
-2. `node <skill>/scripts/exkurs.mjs build plan.json -o "<Titel>.exkurs.json"`
-   Das Skript bettet die Medien ein, vergibt IDs und prüft die Datei anschließend mit dem Lesecode des Studios.
-3. Die Zusammenfassung aus der Ausgabe kurz wiedergeben und die Datei der Lehrkraft übergeben. Dazu den
-   Hinweis: im Exkurs Studio unter „Exkursionen → Projektdatei öffnen“ laden.
-4. Bei großen Dateien (über ca. 50 MB): Videos kürzen oder Panoramen vorher verkleinern, z. B. auf 8192 px
-   Breite. Base64 macht Dateien etwa ein Drittel größer.
+### 3. Szenen
+Leite aus dem Thema 2–5 Orte in sinnvoller Reihenfolge ab. Kasten: „Vorschlag: 1. Kakaoplantage, 2. Dorfbrunnen,
+3. Markt. Passt das?“
+- Passt so · Weniger Szenen · Mehr Szenen · Andere Orte
+
+Bei einer Änderung machst du einen neuen Vorschlag und fragst erneut. Der Rundgang läuft der Reihe nach. Nach
+Abzweigungen fragst du nur, wenn die Beschreibung danach klingt.
+
+### 4. Jede Szene einzeln
+Schließe eine Szene ganz ab, bevor die nächste beginnt.
+
+**a) Panorama.** Kasten: „Szene 1 von 3: Was hast du für die Kakaoplantage?“
+- 360°-Bild · 360°-Video · Habe ich noch nicht · Szene weglassen
+
+Dann um die Datei bitten. „Habe ich noch nicht“ stellt die ganze Szene bis Schritt 5 zurück. Ein Bild sollte
+doppelt so breit wie hoch sein. Weicht es deutlich ab, frage per Kasten: Trotzdem verwenden · Anderes Bild.
+
+**b) Stationen.** Sieh dir das Panorama an (siehe „Positionen finden“) und schlage bis zu 4 Stellen vor, über die
+sich etwas erzählen lässt. Kasten mit Mehrfachauswahl: „Welche Stationen soll es geben?“, z. B. Kakaofrüchte
+(links am Stamm) · Bananenstauden (Mitte). Findest du nur eine Stelle, biete daneben „Keine Station“ an.
+Es zählt, was wirklich zu sehen ist, nicht was zum Thema passen würde.
+
+**c) Inhalt je Station.** Schreibe einen kurzen Text passend zur Zielgruppe und frage alles in einem Kasten:
+- **Text:** „Kakaofrüchte: ‚Die Früchte wachsen direkt am Stamm …‘“ → Übernehmen · Kürzer · Anders formulieren
+- **Bild oder Video dazu?** Nein · Bild · Video
+- **Tonaufnahme dazu?** Nein · Ja
+
+Danach bittest du nacheinander um die gewählten Dateien. Eine Station kann ein Bild oder ein Video haben, nicht beides.
+
+**d) Umgebungston.** Kasten: „Soll im Hintergrund ein Ton laufen, z. B. Vogelstimmen?“ → Nein · Ja, ich habe eine Datei
+
+**e) Weiter.** Fasse die Szene in einer Zeile zusammen („✓ Kakaoplantage: 2 Stationen, 1 Video“) und beginne
+sofort mit der nächsten. Für die Pfeile zwischen den Szenen genügt bei einem Rundgang der Reihe nach
+`"links": "auto"`. Bei Abzweigungen suchst du im Bild passende Stellen (Weg, Tür) und lässt sie per Kasten
+bestätigen. Auch die Zielszene braucht dann einen Pfeil zurück.
+
+### 5. Abschluss
+1. Zurückgestellte Szenen: Kasten „Für den Markt fehlt noch das Panorama.“ → Jetzt hochladen · Szene weglassen.
+   Ohne Panorama lässt sich eine Szene nicht bauen.
+2. Kasten: „Welche Karte soll der Rundgang haben?“ → Automatisch gezeichnet · Eigenes Kartenbild
+3. Datei bauen: `node <skill>/scripts/exkurs.mjs build plan.json -o "<Titel>.exkurs.json"`
+   Das Skript bettet die Medien ein und prüft die Datei mit dem Lesecode des Studios. Schreibe die Datei nie von Hand.
+4. Datei übergeben und erklären: im [Exkurs Studio](https://oleuml.github.io/exkurs-360-studio/) unter
+   „Exkursionen → Projektdatei öffnen“ laden. Dort lassen sich alle Positionen per Ziehen korrigieren.
+5. Kasten: „Ist alles so, wie du es wolltest?“ → Fertig · Station ändern · Szene ergänzen. Bei einer Änderung nur den
+   betroffenen Schritt wiederholen und neu bauen.
+
+Ist eine Datei zu groß zum Hochladen, hilf beim Verkleinern: Panoramen auf 8192 px Breite, Videos kürzen. Medien
+einer Station lassen sich auch später im Studio ergänzen. Ab etwa 50 MB wird die fertige Datei unhandlich.
 
 ## Positionen finden
 
@@ -75,8 +113,11 @@ Vorgehen bei Bild-Panoramen:
 `grid` und `crop` brauchen `sharp`. Fehlt es, liest du die Positionen direkt am Panorama ab:
 x-Anteil × 360 − 180 = yaw, 90 − y-Anteil × 180 = pitch. Alternativ gibst du im Plan `u`/`v` (0–1) an.
 
-Die Lehrkraft kann alle Positionen später im Studio per Ziehen korrigieren. Ein guter Vorschlag reicht,
-Perfektion ist nicht nötig.
+Bei einem Video ziehst du mit `ffmpeg -i video.mp4 -frames:v 1 standbild.jpg` ein Standbild und gehst genauso
+vor. Fehlt ffmpeg, frage nach den Stationen und per Kasten nach der Richtung: Vorne (0°) · Rechts (90°) ·
+Hinten (180°) · Links (−90°).
+
+Ein guter Vorschlag reicht, Perfektion ist nicht nötig.
 
 ## plan.json
 
@@ -86,6 +127,8 @@ Dateipfade sind relativ zur plan.json oder absolut. Szenen-Verweise (`to`) dürf
 ```json
 {
   "title": "Vom Kakaobaum zum Dorf",
+  "description": "Die Kinder entdecken, wo Kakao wächst und wie die Menschen dort leben.",
+  "audience": "Klasse 3–4",
   "map": "karte.png",
   "scenes": [
     {
@@ -115,6 +158,7 @@ Dateipfade sind relativ zur plan.json oder absolut. Szenen-Verweise (`to`) dürf
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `title` | ja | Titel der Exkursion |
+| `description`, `audience` | nein | nur für die Planung, landen nicht in der fertigen Datei |
 | `map` | nein | eigenes Kartenbild |
 | `scenes[].media` | ja | Panorama (Bild oder Video) |
 | `scenes[].ambient` | nein | Umgebungston |
