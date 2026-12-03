@@ -14,6 +14,7 @@ async function init() {
   if (!exported) {
     setupInstallFileOffer();
     setupAppUpdates();
+    setupFileLaunch();
   }
 }
 init();

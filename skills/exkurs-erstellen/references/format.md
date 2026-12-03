@@ -1,4 +1,4 @@
-# Format der .exkurs.json (Version 1)
+# Format der .exkurs (Version 1)
 
 Maßgeblich ist `scripts/exkurs-format.js`: `projectJSON` schreibt das Format, `hydrateProject` prüft es.
 Diese Seite fasst den Aufbau nur zusammen.

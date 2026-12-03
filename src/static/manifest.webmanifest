@@ -7,6 +7,14 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.exkurs-studio+json": [".exkurs"]
+      }
+    }
+  ],
   "background_color": "#101413",
   "theme_color": "#161c19",
   "icons": [

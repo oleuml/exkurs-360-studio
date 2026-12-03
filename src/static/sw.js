@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'exkurs-studio:'+scope.href+':';
-const cacheName = cachePrefix+'6';
+const cacheName = cachePrefix+'7';
 const shell = new URL('index.html',scope);
 const pendingShell = new URL('index.html?exkurs-pending-update=1',scope).href;
 const staticAssets = new Set([

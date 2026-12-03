@@ -97,9 +97,43 @@ async function readProjectFile(file) {
 }
 $('download-project').onclick = () => runProjectTask(async () => {
   const snapshot = structuredClone(tour);
-  downloadExport(await projectFile(snapshot),fileTitle(snapshot.title)+'.exkurs.json');
+  downloadExport(await projectFile(snapshot),fileTitle(snapshot.title)+'.exkurs');
   projectStatus('Projektdatei gespeichert.');
 });
+async function openProjectHandle(handle) {
+  const file = await handle.getFile();
+  await addProject(await readProjectFile(file),null,{handle,version:fileVersion(file)});
+}
+// Bereits geöffnete, unveränderte Datei: vorhandene Exkursion weiterbearbeiten statt ein Duplikat anzulegen.
+async function findProjectByHandle(handle) {
+  const version = fileVersion(await handle.getFile());
+  for (const project of projectLibrary.values()) {
+    const disk = project.disk;
+    if (!disk?.handle || disk.version?.size !== version.size || disk.version.lastModified !== version.lastModified) continue;
+    if (await handle.isSameEntry(disk.handle).catch(() => false)) return project;
+  }
+  return null;
+}
+// Dateien, die das Betriebssystem per Doppelklick an die installierte App übergibt.
+function setupFileLaunch() {
+  window.launchQueue?.setConsumer(({files}) => {
+    if (!files?.length) return;
+    runProjectTask(async () => {
+      for (const handle of files) {
+        try {
+          const known = await findProjectByHandle(handle);
+          if (known) {
+            if (known !== activeProject) activateProject(known);
+            await persistProject(known,{select:true,write:false});
+          } else await openProjectHandle(handle);
+          status(handle.name+' geöffnet.');
+        } catch (error) {
+          status(handle.name+' konnte nicht geöffnet werden. '+(error.message || ''));
+        }
+      }
+    });
+  });
+}
 $('import-project').onclick = () => {
   if (!supportsFixedPath() || typeof window.showOpenFilePicker !== 'function') {
     $('project-file').click();
@@ -108,8 +142,7 @@ $('import-project').onclick = () => {
   runProjectTask(async () => {
     try {
       const [handle] = await window.showOpenFilePicker({id:'exkurs-projects',types:projectFileTypes});
-      const file = await handle.getFile();
-      await addProject(await readProjectFile(file),null,{handle,version:fileVersion(file)});
+      await openProjectHandle(handle);
       renderProjectList();
       projectStatus('Projektdatei geöffnet. Änderungen lassen sich in derselben Datei speichern.');
     } catch (error) {

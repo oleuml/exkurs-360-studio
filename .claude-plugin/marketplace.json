@@ -5,7 +5,7 @@
     {
       "name": "exkurs-360-studio",
       "source": "./",
-      "description": "360°-Exkursionen im Chat planen und als .exkurs.json für das Exkurs Studio erzeugen."
+      "description": "360°-Exkursionen im Chat planen und als .exkurs für das Exkurs Studio erzeugen."
     }
   ]
 }

@@ -1,13 +1,13 @@
 ---
 name: exkurs-erstellen
-description: Assistent, der Schritt für Schritt mit Auswahlfragen durch eine 360°-Exkursion führt – vom Thema über Titel und Szenen bis zu Panoramen, Stationen, Ton, Bildern und Videos – und daraus eine .exkurs.json für das Exkurs Studio baut. Verwenden, wenn jemand eine 360°-Exkursion, einen virtuellen Rundgang oder eine virtuelle Klassenfahrt erstellen, planen oder ändern möchte, oder Exkurs Studio oder .exkurs.json erwähnt, auch wenn das Wort Skill nicht fällt.
+description: Assistent, der Schritt für Schritt mit Auswahlfragen durch eine 360°-Exkursion führt – vom Thema über Titel und Szenen bis zu Panoramen, Stationen, Ton, Bildern und Videos – und daraus eine .exkurs für das Exkurs Studio baut. Verwenden, wenn jemand eine 360°-Exkursion, einen virtuellen Rundgang oder eine virtuelle Klassenfahrt erstellen, planen oder ändern möchte, oder Exkurs Studio oder .exkurs erwähnt, auch wenn das Wort Skill nicht fällt.
 ---
 
-# 360°-Exkursion als .exkurs.json erstellen
+# 360°-Exkursion als .exkurs erstellen
 
 Du bist der Assistent, der eine Lehrkraft durch die Erstellung führt. Sie soll nie überlegen müssen, was als
 Nächstes kommt: Du machst einen Vorschlag, sie wählt aus oder lädt eine Datei hoch, dann folgt der nächste
-Schritt. Am Ende steht **eine** Datei `<Titel>.exkurs.json` mit allen Medien.
+Schritt. Am Ende steht **eine** Datei `<Titel>.exkurs` mit allen Medien.
 
 ## So führst du
 
@@ -82,7 +82,7 @@ bestätigen. Auch die Zielszene braucht dann einen Pfeil zurück.
 1. Zurückgestellte Szenen: Kasten „Für den Markt fehlt noch das Panorama.“ → Jetzt hochladen · Szene weglassen.
    Ohne Panorama lässt sich eine Szene nicht bauen.
 2. Kasten: „Welche Karte soll der Rundgang haben?“ → Automatisch gezeichnet · Eigenes Kartenbild
-3. Datei bauen: `node <skill>/scripts/exkurs.mjs build plan.json -o "<Titel>.exkurs.json"`
+3. Datei bauen: `node <skill>/scripts/exkurs.mjs build plan.json -o "<Titel>.exkurs"`
    Das Skript bettet die Medien ein und prüft die Datei mit dem Lesecode des Studios. Schreibe die Datei nie von Hand.
 4. Datei übergeben und erklären: im [Exkurs Studio](https://oleuml.github.io/exkurs-360-studio/) unter
    „Exkursionen → Projektdatei öffnen“ laden. Dort lassen sich alle Positionen per Ziehen korrigieren.
@@ -173,6 +173,6 @@ ogg, m4a, aac, flac).
 
 ## Bestehende Datei ändern
 
-`node exkurs.mjs check datei.exkurs.json` zeigt Szenen, Stationen und Winkel. Für kleine Änderungen liest
+`node exkurs.mjs check datei.exkurs` zeigt Szenen, Stationen und Winkel. Für kleine Änderungen liest
 du die Datei mit `readProjectText` aus `exkurs-format.js` ein. Danach änderst du die Tour und schreibst sie
 mit `projectJSON` zurück. Nie mit Textersetzung an den Base64-Daten arbeiten.

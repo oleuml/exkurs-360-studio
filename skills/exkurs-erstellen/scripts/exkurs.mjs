@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Kommandozeile des Skills „exkurs-erstellen“. Datei-Logik kommt aus exkurs-format.js (gemeinsam mit dem Studio).
 //
-//   node exkurs.mjs build PLAN.json [-o AUSGABE.exkurs.json]   Projektdatei mit Base64-Medien bauen
-//   node exkurs.mjs check DATEI.exkurs.json                    so prüfen, wie das Studio sie öffnet
+//   node exkurs.mjs build PLAN.json [-o AUSGABE.exkurs]   Projektdatei mit Base64-Medien bauen
+//   node exkurs.mjs check DATEI.exkurs                    so prüfen, wie das Studio sie öffnet
 //   node exkurs.mjs grid PANORAMA [-o raster.png]              Vorschau mit Grad-Raster (braucht sharp)
 //   node exkurs.mjs crop PANORAMA --yaw G [--pitch G] [--fov G] [-o ausschnitt.png]
 //                                                              Blick wie im Studio auf eine Richtung (braucht sharp)

@@ -1,4 +1,4 @@
-const projectFileTypes = [{description:'Exkurs-Studio-Projekt',accept:{'application/json':['.json']}}];
+const projectFileTypes = [{description:'Exkurs-Studio-Projekt',accept:{'application/vnd.exkurs-studio+json':['.exkurs'],'application/json':['.json']}}];
 const writingProjects = new Set();
 const projectRevision = project => project.revision ?? 1;
 const fileVersion = file => ({size:file.size,lastModified:file.lastModified});
@@ -104,7 +104,7 @@ async function saveProjectOnDisk(project,{choose = false,report = status} = {}) 
     let handle = direct && !choose ? project.disk?.handle : null;
     let accessDenied = fixedPathBlocked || isCrossOriginFrame();
     if (!handle && direct) {
-      const options = {id:'exkurs-projects',types:projectFileTypes,suggestedName:fileTitle(project.tour.title).slice(0,100)+'.exkurs.json'};
+      const options = {id:'exkurs-projects',types:projectFileTypes,suggestedName:fileTitle(project.tour.title).slice(0,100)+'.exkurs'};
       if (project.disk?.handle) options.startIn = project.disk.handle;
       try {
         handle = await window.showSaveFilePicker(options);
@@ -138,7 +138,7 @@ async function saveProjectOnDisk(project,{choose = false,report = status} = {}) 
       project.disk = {handle,revision,version:file ? fileVersion(file) : null};
       reportCurrent('In '+handle.name+' gespeichert.');
     } else {
-      downloadExport(await projectFile(snapshot),fileTitle(snapshot.title)+'.exkurs.json');
+      downloadExport(await projectFile(snapshot),fileTitle(snapshot.title)+'.exkurs');
       project.downloadedRevision = revision;
       reportCurrent(accessDenied ? 'Dateizugriff gesperrt. Die Projektdatei wird als Kopie heruntergeladen.' :
         'Download der Projektdatei gestartet.');

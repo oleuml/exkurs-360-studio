@@ -1,4 +1,4 @@
-// Exkurs-Studio-Projektformat (*.exkurs.json) – gemeinsamer Code für Studio und Skill.
+// Exkurs-Studio-Projektformat (*.exkurs) – gemeinsamer Code für Studio und Skill.
 // Ohne Abhängigkeiten; läuft im Browser und in Node ≥ 18 (Blob, fetch, btoa sind dort global).
 //
 // Im Studio ersetzt dieses Modul projectFile, inlineAsset/dataURL, hydrateProject und
@@ -6,7 +6,7 @@
 
 export const FORMAT = 'exkurs-studio-project';
 export const VERSION = 1;
-export const FILE_SUFFIX = '.exkurs.json';
+export const FILE_SUFFIX = '.exkurs';
 export const markerOptions = ['symbol','number','title'];
 export const blank = () => ({title:'Unbenannte Exkursion',scenes:[],map:null});
 
@@ -60,7 +60,7 @@ export async function inlineAsset(item) {
   return {name:item.name,type:item.type,url:await dataURL(item.blob)};
 }
 
-/** Bettet alle Medien der Tour ein und liefert den Dateiinhalt der .exkurs.json als Text. Verändert snapshot. */
+/** Bettet alle Medien der Tour ein und liefert den Dateiinhalt der .exkurs als Text. Verändert snapshot. */
 export async function projectJSON(snapshot) {
   snapshot.map = await inlineAsset(snapshot.map);
   for (const item of snapshot.scenes) {
@@ -126,7 +126,7 @@ export async function hydrateProject(value,readAsset) {
   return result;
 }
 
-/** Text einer .exkurs.json → Tour mit Blobs (wirft bei ungültigen Dateien). */
+/** Text einer .exkurs → Tour mit Blobs (wirft bei ungültigen Dateien). */
 export async function readProjectText(text) {
   const value = JSON.parse(text);
   if (value?.format !== FORMAT || value.version !== VERSION) throw Error('Wähle eine Exkurs-Studio-Projektdatei.');
