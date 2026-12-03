@@ -1,7 +1,7 @@
 name: Pipeline
 
 # Push auf main  → Studio auf GitHub Pages veröffentlichen
-# Tag wie 0.1.0  → Release mit dem Skill als ZIP erstellen
+# Tag wie 0.1.0  → Release mit Skill und Studio als ZIP erstellen, danach Pages neu veröffentlichen
 on:
   push:
     branches: [main]
@@ -39,6 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
       - name: Tag mit der Plugin-Version vergleichen
@@ -50,7 +51,14 @@ jobs:
           fi
       - name: Skill packen
         run: cd skills && zip -r "../skill-exkurs-erstellen-$GITHUB_REF_NAME.zip" exkurs-erstellen
+      - name: Studio bauen und packen
+        run: npm run build && cd dist && zip -r "../exkurs-studio-$GITHUB_REF_NAME.zip" .
       - name: Release erstellen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "skill-exkurs-erstellen-$GITHUB_REF_NAME.zip" --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" *.zip --verify-tag --generate-notes
+      # Pages darf nur von main aus veröffentlicht werden, deshalb startet hier ein eigener Lauf.
+      - name: GitHub Page veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pipeline.yml --ref main

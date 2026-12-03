@@ -16,7 +16,8 @@ npm start       # baut und startet einen Webserver auf http://localhost:8360
 ## Veröffentlichen
 
 Jeder Push auf `main` aktualisiert die GitHub Page. Für eine neue Version des Skills `version` in
-`.claude-plugin/plugin.json` anpassen, committen und den passenden Tag pushen. Das Release enthält den Skill als ZIP:
+`.claude-plugin/plugin.json` anpassen, committen und den passenden Tag pushen. Das Release enthält Skill und Studio
+als ZIP und veröffentlicht die GitHub Page neu:
 
 ```sh
 git tag 0.1.0
