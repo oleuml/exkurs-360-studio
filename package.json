@@ -1,0 +1,9 @@
+{
+  "name": "exkurs-360-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && python3 -m http.server 8360 --directory dist"
+  }
+}
