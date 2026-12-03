@@ -124,9 +124,19 @@ async function build(planPath,outPath) {
   for (const s of tour.scenes) {strip(s.media); strip(s.ambient); for (const e of s.stations) {strip(e.audio); strip(e.media);}}
 
   const text = await projectJSON(tour);
-  outPath ??= join(base,(tour.title.replace(/[^\p{L}\p{N} ._-]+/gu,'').trim() || 'exkursion')+FILE_SUFFIX);
+  outPath = outPath ? join(dirname(outPath),safeFileName(basename(outPath))) : join(base,safeFileName(tour.title));
   await writeFile(outPath,text);
   await check(outPath);
+}
+
+// Dateiname ohne Leerzeichen, Umlaute und Sonderzeichen, damit das Öffnen per Doppelklick überall klappt.
+function safeFileName(name) {
+  const umlauts = {ä:'ae',ö:'oe',ü:'ue',Ä:'Ae',Ö:'Oe',Ü:'Ue',ß:'ss'};
+  const stem = name.normalize('NFC').replace(/\.exkurs(\.json)?$|\.json$/i,'')
+    .replace(/[äöüÄÖÜß]/g,letter => umlauts[letter])
+    .normalize('NFKD').replace(/\p{M}+/gu,'')
+    .replace(/[^A-Za-z0-9_]+/g,'-').replace(/^-+|-+$/g,'');
+  return (stem || 'exkursion')+FILE_SUFFIX;
 }
 
 // ---------- check ----------

@@ -7,7 +7,7 @@ description: Assistent, der Schritt für Schritt mit Auswahlfragen durch eine 36
 
 Du bist der Assistent, der eine Lehrkraft durch die Erstellung führt. Sie soll nie überlegen müssen, was als
 Nächstes kommt: Du machst einen Vorschlag, sie wählt aus oder lädt eine Datei hoch, dann folgt der nächste
-Schritt. Am Ende steht **eine** Datei `<Titel>.exkurs` mit allen Medien.
+Schritt. Am Ende steht **eine** Datei wie `Sicher-in-den-Bergen.exkurs` mit allen Medien.
 
 ## So führst du
 
@@ -82,7 +82,9 @@ bestätigen. Auch die Zielszene braucht dann einen Pfeil zurück.
 1. Zurückgestellte Szenen: Kasten „Für den Markt fehlt noch das Panorama.“ → Jetzt hochladen · Szene weglassen.
    Ohne Panorama lässt sich eine Szene nicht bauen.
 2. Kasten: „Welche Karte soll der Rundgang haben?“ → Automatisch gezeichnet · Eigenes Kartenbild
-3. Datei bauen: `node <skill>/scripts/exkurs.mjs build plan.json -o "<Titel>.exkurs"`
+3. Datei bauen: `node <skill>/scripts/exkurs.mjs build plan.json -o <Titel-mit-Bindestrichen>.exkurs`
+   Dateinamen enthalten nie Leerzeichen oder Umlaute, sondern Bindestriche oder Unterstriche. Das Skript ersetzt
+   sie automatisch; gib der Lehrkraft den Namen aus der Ausgabe an. Auch neue Ordner benennst du so.
    Das Skript bettet die Medien ein und prüft die Datei mit dem Lesecode des Studios. Schreibe die Datei nie von Hand.
 4. Datei übergeben und erklären: im [Exkurs Studio](https://oleuml.github.io/exkurs-360-studio/) unter
    „Exkursionen → Projektdatei öffnen“ laden. Dort lassen sich alle Positionen per Ziehen korrigieren.
