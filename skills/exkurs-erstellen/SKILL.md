@@ -66,14 +66,34 @@ Leite aus dem Thema 2–5 Orte in sinnvoller Reihenfolge ab. Kasten: „Vorschla
 Bei einer Änderung machst du einen neuen Vorschlag und fragst erneut. Der Rundgang läuft der Reihe nach. Nach
 Abzweigungen fragst du nur, wenn die Beschreibung danach klingt.
 
+**Quelle der Panoramen.** Ein Panorama kann ein 360°-Bild oder ein 360°-Video sein. Stehen die Szenen fest, frage
+immer per Kasten, auch bei „Mach du“ und auch, wenn es bei einer früheren Exkursion schon entschieden wurde:
+- **Woher sollen die Panoramen kommen?** Websuche · Lokal · KI-Generierung · Sonstiges
+- **Bilder oder Videos?** 360°-Bilder · 360°-Videos · Gemischt
+
+Die Antworten gelten für alle Szenen. Findet sich für eine Szene nichts Passendes, frage für sie erneut.
+- **Websuche:** Suche nur frei lizenzierte 360°-Bilder oder -Videos, z. B. auf Wikimedia Commons. Sieh sie dir an
+  und lass Auswahl, Quelle, Lizenz und Größe per Kasten bestätigen, bevor du etwas herunterlädst. Passt nichts genau
+  zum Ort, schlage einen ähnlichen Ort vor und sag das offen. Urheber, Lizenz, Link und Bearbeitungen kommen als
+  Station „Bildnachweis“ unten in die Szene (`pitch_deg` etwa −65, `display` nur mit Symbol).
+- **Lokal:** Die Lehrkraft hat eigene Bilder oder Videos. Bitte pro Szene um die Datei, siehe Schritt 4.
+- **KI-Generierung:** Gibt es ein Werkzeug zum Erzeugen von Bildern oder Videos, nutze es. Sonst schreib für jede
+  Szene eine fertige Beschreibung zum Kopieren und bitte um das Ergebnis. Verlange ein nahtloses 360°-Panorama,
+  doppelt so breit wie hoch. Prüfe, ob der Inhalt sachlich stimmt, und vermerke „Mit KI erzeugt“ in der Station
+  „Bildnachweis“.
+- **Sonstiges:** Frage nach, z. B. Pro Szene verschieden · Habe ich noch nicht.
+
+Videos machen die Datei schnell groß. Schlage kurze Ausschnitte vor, etwa 10–30 Sekunden pro Szene.
+
 ### 4. Jede Szene einzeln
 Schließe eine Szene ganz ab, bevor die nächste beginnt.
 
-**a) Panorama.** Kasten: „Szene 1 von 3: Was hast du für die Kakaoplantage?“
+**a) Panorama.** Bei Websuche und KI-Generierung kümmerst du dich selbst um das Bild oder Video. Bei eigenen Dateien
+kommt der Kasten: „Szene 1 von 3: Was hast du für die Kakaoplantage?“
 - 360°-Bild · 360°-Video · Habe ich noch nicht · Szene weglassen
 
-Dann um die Datei bitten. „Habe ich noch nicht“ stellt die ganze Szene bis Schritt 5 zurück. Ein Bild sollte
-doppelt so breit wie hoch sein. Weicht es deutlich ab, frage per Kasten: Trotzdem verwenden · Anderes Bild.
+Dann um die Datei bitten. „Habe ich noch nicht“ stellt die ganze Szene bis Schritt 5 zurück. Bilder und Videos
+sollten doppelt so breit wie hoch sein. Weicht es deutlich ab, frage per Kasten: Trotzdem verwenden · Andere Datei.
 
 **b) Stationen.** Sieh dir das Panorama an (siehe „Positionen finden“) und schlage bis zu 4 Stellen vor, über die
 sich etwas erzählen lässt. Kasten mit Mehrfachauswahl: „Welche Stationen soll es geben?“, z. B. Kakaofrüchte

@@ -1,6 +1,6 @@
 {
   "name": "exkurs-360-studio",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "360°-Exkursionen im Chat planen und als .exkurs für das Exkurs Studio erzeugen.",
   "author": {"name": "oleuml"},
   "repository": "https://github.com/oleuml/exkurs-360-studio",
