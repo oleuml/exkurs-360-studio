@@ -19,6 +19,6 @@ Jeder Push auf `main` aktualisiert die GitHub Page. Für eine neue Version des S
 `.claude-plugin/plugin.json` anpassen, committen und den passenden Tag pushen. Das Release enthält den Skill als ZIP:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag 0.1.0
+git push origin 0.1.0
 ```
